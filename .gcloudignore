@@ -1,0 +1,11 @@
+# Keep dist/, dist-server/, package.json, and node_modules/ uploadable for
+# both source builds and `gcloud alpha run deploy --no-build`.
+.git/
+.github/
+.gitignore
+coverage/
+tests/
+*.log
+.DS_Store
+.env
+.env.*
