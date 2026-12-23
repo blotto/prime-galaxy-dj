@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="ogBg" cx="68%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#0f1d3a"/>
+      <stop offset="55%" stop-color="#060c1d"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </radialGradient>
+    <radialGradient id="galaxyBloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.72"/>
+      <stop offset="22%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="80%" stop-color="#818cf8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+
+  <!-- Polar Prime Galaxy Starburst centered right -->
+  <g transform="translate(830, 315)">
+    <circle r="270" fill="url(#galaxyBloom)"/>
+    <circle r="225" fill="none" stroke="#38bdf8" stroke-opacity="0.14" stroke-dasharray="4 8"/>
+    <circle r="150" fill="none" stroke="#fbbf24" stroke-opacity="0.16" stroke-dasharray="3 9"/>
+    <circle r="75" fill="none" stroke="#818cf8" stroke-opacity="0.2"/>
+
+    <!-- Curved bass-detuned spokes representing q = 30 (phi(30) = 8) -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M0,0 Q95,12 245,56" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.78"/>
+      <path d="M0,0 Q78,62 178,185" stroke="#22d3ee" stroke-width="2.6" stroke-opacity="0.7"/>
+      <path d="M0,0 Q18,95 -46,245" stroke="#818cf8" stroke-width="2.8" stroke-opacity="0.72"/>
+      <path d="M0,0 Q-64,80 -185,175" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.75"/>
+      <path d="M0,0 Q-95,-12 -245,-56" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.78"/>
+      <path d="M0,0 Q-78,-62 -178,-185" stroke="#22d3ee" stroke-width="2.6" stroke-opacity="0.7"/>
+      <path d="M0,0 Q-18,-95 46,-245" stroke="#818cf8" stroke-width="2.8" stroke-opacity="0.72"/>
+      <path d="M0,0 Q64,-80 185,-175" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.75"/>
+    </g>
+
+    <!-- Luminous prime star nodes -->
+    <g fill="#fef3c7">
+      <circle cx="0" cy="0" r="11"/>
+      <circle cx="58" cy="11" r="4" fill="#fbbf24"/>
+      <circle cx="132" cy="28" r="3.4" fill="#38bdf8"/>
+      <circle cx="204" cy="46" r="2.8" fill="#818cf8"/>
+      <circle cx="48" cy="40" r="3.6" fill="#fbbf24"/>
+      <circle cx="116" cy="112" r="3.2" fill="#22d3ee"/>
+      <circle cx="-22" cy="128" r="3.4" fill="#818cf8"/>
+      <circle cx="-118" cy="110" r="3.2" fill="#fbbf24"/>
+      <circle cx="-132" cy="-28" r="3.4" fill="#38bdf8"/>
+      <circle cx="-116" cy="-112" r="3.2" fill="#22d3ee"/>
+      <circle cx="22" cy="-128" r="3.4" fill="#818cf8"/>
+      <circle cx="118" cy="-110" r="3.2" fill="#fbbf24"/>
+    </g>
+  </g>
+
+  <!-- Left Typography & Telemetry Card -->
+  <g transform="translate(76, 118)">
+    <rect x="0" y="0" width="220" height="34" rx="17" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <circle cx="20" cy="17" r="5" fill="#34d399"/>
+    <text x="36" y="22" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">50K+ PRIMES · 60 FPS</text>
+
+    <text x="0" y="120" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">Prime Galaxy DJ</text>
+    <rect x="0" y="142" width="160" height="5" rx="2.5" fill="url(#accentBar)"/>
+
+    <text x="0" y="198" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="500">Music-Reactive Polar Prime Visualizer</text>
+    <text x="0" y="234" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20">Web Audio FFT · 4-Groove Beat Synth · Live Mic · WebM Export</text>
+
+    <rect x="0" y="282" width="470" height="62" rx="14" fill="#0b1224" stroke="#94a3b8" stroke-opacity="0.28"/>
+    <text x="24" y="321" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="700">r = √p   ·   θ = (2π/q + Δk(t)) · p</text>
+
+    <text x="0" y="408" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">Open Source (MIT) · Self-Deployable · 100% Browser-Based</text>
+  </g>
+</svg>
