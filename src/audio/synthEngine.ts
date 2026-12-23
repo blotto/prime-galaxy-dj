@@ -293,11 +293,72 @@ export class PrimeAudioEngine {
     return buffer;
   }
 
+  private unlockAudioEl: HTMLAudioElement | null = null;
+
+  private primeMobilePlaybackSession(): void {
+    if (typeof navigator !== 'undefined') {
+      const nav = navigator as Navigator & { audioSession?: { type: string } };
+      if (nav.audioSession && nav.audioSession.type !== 'playback') {
+        try {
+          nav.audioSession.type = 'playback';
+        } catch {
+          // Ignore on unsupported browsers
+        }
+      }
+    }
+    if (typeof document === 'undefined') return;
+    try {
+      if (!this.unlockAudioEl) {
+        const sampleRate = 8000;
+        const numSamples = 800;
+        const bytes = new Uint8Array(44 + numSamples);
+        const view = new DataView(bytes.buffer);
+        const writeStr = (off: number, s: string) => {
+          for (let i = 0; i < s.length; i += 1) bytes[off + i] = s.charCodeAt(i);
+        };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate, true);
+        view.setUint16(32, 1, true);
+        view.setUint16(34, 8, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples, true);
+        bytes.fill(0x80, 44);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i] ?? 0x80);
+
+        const el = document.createElement('audio');
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.setAttribute('x-webkit-airplay', 'deny');
+        el.loop = true;
+        el.muted = false;
+        el.volume = 1;
+        el.preload = 'auto';
+        el.src = `data:audio/wav;base64,${btoa(bin)}`;
+        this.unlockAudioEl = el;
+      }
+      if (this.unlockAudioEl.paused) {
+        void this.unlockAudioEl.play()?.catch(() => undefined);
+      }
+    } catch {
+      // Ignore in restricted environments
+    }
+  }
+
   public async startSynth(): Promise<void> {
     this.stopMic();
     this.mode = 'synth';
+    // Synchronously unlock iOS Chrome / Safari playback audio session inside tap gesture
+    this.primeMobilePlaybackSession();
     const ctx = this.ensureAudioContext();
-    if (ctx.state === 'suspended') {
+    if (ctx.state !== 'running') {
       await ctx.resume();
     }
     if (this.masterGain) {
@@ -326,6 +387,13 @@ export class PrimeAudioEngine {
     if (this.schedulerTimer !== null) {
       window.clearInterval(this.schedulerTimer);
       this.schedulerTimer = null;
+    }
+    if (this.unlockAudioEl && !this.unlockAudioEl.paused) {
+      try {
+        this.unlockAudioEl.pause();
+      } catch {
+        // Ignore
+      }
     }
     if (this.masterGain && this.audioCtx) {
       this.masterGain.gain.setTargetAtTime(0.0001, this.audioCtx.currentTime, 0.03);
